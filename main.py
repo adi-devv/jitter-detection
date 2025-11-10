@@ -6,7 +6,7 @@ import os
 from scipy.ndimage import gaussian_filter1d  # for smoothing
 
 # Folder containing images
-folder = "plain"
+folder = "50psi_75um"
 
 # Collect images in order
 files = sorted(
@@ -36,12 +36,12 @@ for f in files:
 intensities = np.array(intensities)
 
 # Smooth the data
-smooth_intensity = gaussian_filter1d(intensities, sigma=2)
+smooth_intensity = gaussian_filter1d(intensities, sigma=8)
 
 # Plot
 plt.figure(figsize=(10,5))
 plt.plot(intensities, 'o-', color='lightgray', markersize=4, label='Raw Intensity')
-plt.plot(smooth_intensity, '-', color='blue', linewidth=2, label='Smoothed (Gaussian σ=2)')
+plt.plot(smooth_intensity, '-', color='blue', linewidth=2, label='Smoothed (Gaussian σ=8)')
 plt.xlabel("Image Number", fontsize=12)
 plt.ylabel("Average Intensity (Center Square, side = w/3)", fontsize=12)
 plt.title("Center Square Intensity Fluctuation (Smoothed)", fontsize=14, pad=10)
